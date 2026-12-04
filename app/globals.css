@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #e8edf1;
+  --color-surface: #f6f8fa;
+  --color-ink: #17202a;
+  --color-muted: #55626f;
+  --color-kraft: #c89b62;
+  --color-kraft-deep: #a57a43;
+  --color-tape: #f2c230;
+  --color-blue: #2450e6;
+  --color-line: #c9d2da;
+  --color-label: #fffdf6;
+  --font-display: "Black Han Sans", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-body: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --animate-drop: drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-drive: drive 1.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  --animate-wheel: wheel 1.6s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+
+  @keyframes drop {
+    from { transform: translateY(-60px) rotate(-6deg); }
+    to { transform: none; }
+  }
+  @keyframes drive {
+    from { transform: translateX(-240px); }
+    to { transform: translateX(0); }
+  }
+  @keyframes wheel {
+    from { transform: rotate(-720deg); }
+    to { transform: rotate(0); }
+  }
+}
+
+:root { color-scheme: light; }
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --color-bg: #12171c;
+    --color-surface: #1a2128;
+    --color-ink: #e9eef2;
+    --color-muted: #9aa8b5;
+    --color-kraft: #9c7544;
+    --color-kraft-deep: #7d5b32;
+    --color-tape: #d9ab1f;
+    --color-blue: #7a9bff;
+    --color-line: #2b353f;
+    --color-label: #efe9d8;
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
